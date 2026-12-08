@@ -1,0 +1,127 @@
+[
+  {
+    "id": "bgm_manga_theme",
+    "filename": "bgm_manga_theme.mp3",
+    "title": "เพลงประกอบมังงะ (Manga BGM Theme)",
+    "mood": [
+      "manga",
+      "cinematic",
+      "storytelling"
+    ],
+    "url": "https://youtu.be/cci6S-hbuf4",
+    "size_mb": 82.83,
+    "path": "bgm/bgm_manga_theme.mp3"
+  },
+  {
+    "id": "bgm_chinese_manga",
+    "filename": "bgm_chinese_manga.mp3",
+    "title": "เพลงประกอบคลิปมังงะจีน Non-Copyright (Chinese Cultivation / Manhua Action)",
+    "mood": [
+      "manhua",
+      "cultivation",
+      "action",
+      "chinese"
+    ],
+    "url": "https://youtu.be/_ZzY7XdAkBc",
+    "size_mb": 1.78,
+    "path": "bgm/bgm_chinese_manga.mp3"
+  },
+  {
+    "id": "bgm_river_flows_in_you",
+    "filename": "bgm_river_flows_in_you.mp3",
+    "title": "Nightcore - River Flows In You (Yiruma)",
+    "mood": [
+      "nightcore",
+      "emotional",
+      "climax",
+      "romance"
+    ],
+    "url": "https://youtu.be/C8ywSPOsB1o",
+    "size_mb": 4.65,
+    "path": "bgm/bgm_river_flows_in_you.mp3"
+  },
+  {
+    "id": "bgm_yours_one_heart",
+    "filename": "bgm_yours_one_heart.mp3",
+    "title": "Yours one-heart",
+    "mood": [
+      "upbeat",
+      "action",
+      "epic",
+      "battle"
+    ],
+    "url": "https://youtu.be/P2pu679tl24",
+    "size_mb": 5.05,
+    "path": "bgm/bgm_yours_one_heart.mp3"
+  },
+  {
+    "id": "bgm_sad_manga_drama",
+    "filename": "bgm_sad_manga_drama.mp3",
+    "title": "ดนตรีเศร้าๆ - เพลงประกอบมังงะ (Sad Manga Drama & Tragedy)",
+    "mood": [
+      "sad",
+      "tragedy",
+      "loss",
+      "drama"
+    ],
+    "url": "https://youtu.be/gClVaO_STQw",
+    "size_mb": 22.35,
+    "path": "bgm/bgm_sad_manga_drama.mp3"
+  },
+  {
+    "id": "bgm_peaceful_piano",
+    "filename": "bgm_peaceful_piano.mp3",
+    "title": "Beautiful Piano Music for Studying and Sleeping",
+    "mood": [
+      "peaceful",
+      "calm",
+      "slice_of_life",
+      "piano"
+    ],
+    "url": "https://youtu.be/HSOtku1j600",
+    "size_mb": 155.34,
+    "path": "bgm/bgm_peaceful_piano.mp3"
+  },
+  {
+    "id": "bgm_futari_no_kimochi",
+    "filename": "bgm_futari_no_kimochi.mp3",
+    "title": "Futari No Kimochi | OST Inuyasha (Affection Touching Across Time)",
+    "mood": [
+      "fantasy",
+      "nostalgic",
+      "romance",
+      "sorrow"
+    ],
+    "url": "https://youtu.be/FQ9zcAIHDm0",
+    "size_mb": 82.4,
+    "path": "bgm/bgm_futari_no_kimochi.mp3"
+  },
+  {
+    "id": "bgm_japanese_piano",
+    "filename": "bgm_japanese_piano.mp3",
+    "title": "เพลงญี่ปุ่นบรรเลงเปียโนเพราะๆ (Japanese Emotional Piano)",
+    "mood": [
+      "japanese",
+      "piano",
+      "emotional",
+      "melancholy"
+    ],
+    "url": "https://youtu.be/fEgzfnLXMio",
+    "size_mb": 85.84,
+    "path": "bgm/bgm_japanese_piano.mp3"
+  },
+  {
+    "id": "bgm_sad_ballad",
+    "filename": "bgm_sad_ballad.mp3",
+    "title": "A sad and beautiful ballad (24minutes)",
+    "mood": [
+      "ballad",
+      "sad",
+      "beautiful",
+      "reflection"
+    ],
+    "url": "https://youtu.be/j7AqPsGgu9Q",
+    "size_mb": 33.23,
+    "path": "bgm/bgm_sad_ballad.mp3"
+  }
+]
