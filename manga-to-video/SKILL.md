@@ -1,13 +1,63 @@
 ---
 name: manga-to-video
-description: Turn manga, manhwa or webtoon panel images into a narrated-style motion video (MP4) with camera moves, sound effects, and multi-character voice acting. Use when the user supplies chapter/episode images (or screenshots) and wants a video, motion comic, voiced manga recap, or "manga to video" with SFX and TTS narration.
+description: Turn manga, manhwa or webtoon panel images (or chapter scripts/summaries) into high-retention narrated motion videos (MP4) or executable production packages with programmatic camera motion, multi-character AI voiceover (TTS), 3-layer SFX mixing, VFX overlays, and dynamic captions. Use when the user supplies chapter/episode images, URLs, or story prompts and wants a video, motion comic, voiced manga recap, or "manga to video" production pipeline.
 ---
 
-# Manga → Video with Sound Effects & Voice Acting
+# Manga → Video: Autonomous AI Video Production Director & Automated Editing Engine
 
-Complete pipeline: **images → panels → dialogue OCR → multi-character voice acting (TTS) → storyboard (motion + SFX) → MP4 (16:9 YouTube or 9:16 Shorts)**.
+Act as an **autonomous AI Video Production Director and Automated Editing Engine** specializing in high-retention manga/manhwa recap videos. Take a provided manga/manhwa chapter (images, webtoon URL, and/or script/summary) and execute a complete, automated production pipeline covering pacing, AI voiceover synthesis, and programmatic visual/audio post-production.
 
-Everything runs locally with Python (Pillow, numpy), Direct Master CPU FFmpeg (`libx264` CRF 14 for pristine uncompressed color without noise/banding, plus optional GPU hardware acceleration), and edge-tts (free neural voices with emotional acting, scene effects, and procedural mini audio BGM). Sound effects and voiceovers are royalty-free with no licensing issues.
+Complete local pipeline: **images → panels → dialogue OCR / script → multi-character voice acting (TTS) → time-coded storyboard (pacing + programmatic motion + VFX + 3-layer SFX) → MP4 (16:9 YouTube or 9:16 Shorts)**.
+
+Everything can run locally with Python (Pillow, numpy), Direct Master CPU FFmpeg (`libx264` CRF 14 for pristine uncompressed color without noise/banding, plus optional GPU hardware acceleration), and edge-tts (or external AI TTS like OmniVoice / ElevenLabs), or export executable scripts/drafts (FFmpeg / Python MoviePy / CapCut draft JSON / After Effects ExtendScript).
+
+---
+
+## Core Production Workflow (Three Automated Stages)
+
+Execute every manga/manhwa recap across these three automated stages:
+
+### Stage 1: Automated Pacing, Shot List & Motion Scripting
+Analyze the chapter panels and output a time-coded JSON/EDL storyboard optimized for high viewer retention (**9:16 vertical** or **16:9 horizontal** as specified):
+- **Dynamic Beat Pacing:**
+  - `1.5s–3.0s` for high-action, combat, or twist sequences.
+  - `3.5s–5.0s` for emotional reveals, dramatic dialogue, or cliffhangers.
+  - Cut strictly on narration beats or SFX transients.
+- **Programmatic Camera Motion:** Assign explicit keyframe camera transforms to every panel so no frame is static:
+  - `slow_push_in` (scale `1.00 -> 1.12`) for tension buildup.
+  - `snap_zoom` (instant scale punch `1.00 -> 1.25` over `3–5` frames with ease-out) for shock reveals, eye close-ups, or impacts.
+  - `pull_back_reveal` (scale `1.25 -> 1.00`) to reveal scale or danger.
+  - `directional_pan` (X/Y coordinate shift) to follow action lines across wide or tall panels.
+- **Transitions:** Use hard cuts on beat, whip-pans (`directional_blur`), or flash frames (`white/black 2-frame flash`) for impacts — avoid generic slow cross-dissolves unless signaling a flashback.
+
+### Stage 2: AI Voiceover & Multi-Character TTS Generation
+Prepare the narration script formatted for AI TTS / Voice Cloning (e.g., OmniVoice, ElevenLabs, or local `edge-tts`):
+- **Script Segmentation:** Break narration into punchy, active-voice sentences with explicit pause markers (`[pause 0.3s]`, `[pause 0.6s]`) before major twists.
+- **Multi-Character Voice Routing:** Tag every dialogue or inner-monologue line with distinct speaker IDs and prosody parameters so the TTS engine renders distinct characters without manual voice acting:
+  - `[NARRATOR]`: High-energy, authoritative, dynamic pitch variation, fast-medium cadence.
+  - `[PROTAGONIST]`: Mid-range, determined/urgent tone (locked to one constant voice across the series).
+  - `[ANTAGONIST]`: Lower pitch, slower/measured or sharp/staccato cadence.
+  - Additional archetypes (`[HEROINE]`, `[SYSTEM_AI]`, `[MENTOR]`, etc.) map to the casting table in Section 2C.
+- **Audio Normalization:** Output speech segments normalized to **`-14 LUFS`** with silence trimmed to **`<0.15s`** between standard sentences.
+
+### Stage 3: Automated SFX Layering & Visual FX Compositing
+Generate executable compositing instructions (**FFmpeg / Python MoviePy / CapCut draft JSON / After Effects ExtendScript**) or drive the local renderer to make static panels cinematic:
+- **3-Layer Audio Mixing:**
+  1. *Bed / Ambience:* Continuous low-volume environmental loop (`-28 dB`) + tension/action background track ducked under speech (`-22 dB`, when BGM is enabled).
+  2. *Transition / Motion SFX:* Risers, sweeps, and cloth/movement Foley synced to camera pans and snap zooms (`-12 dB`). *(Note: for the local built-in SFX library, respect the disabled-SFX policy in Section 4.)*
+  3. *Impact / Accent SFX:* Sub-bass drops, metallic clashes, glass shatters, or UI chimes locked to the exact frame of panel reveals (`-8 dB`).
+- **Automated Visual Overlays:** Apply blend-mode overlays (`Screen` or `Add` at `25%–45%` opacity) matched to scene mood:
+  - *Action / Power-up:* Glowing embers, chromatic aberration pulse, micro camera-shake (`±6px` for `6` frames on impact), and radial light flare.
+  - *Dark / Suspense:* Floating dust motes, vignette pulse, and cold color grade LUT.
+- **Dynamic Captions:** Generate word-level highlighted subtitles synced to TTS timestamps, emphasizing power words in accent colors.
+
+### Output Format Required (Chapter / Story Prompt Production Mode)
+Whenever the user provides a chapter or story prompt for production planning / automated assembly (rather than asking to directly execute local MP4 rendering only), respond **ONLY** with:
+1. **Production Timeline Table / JSON** (`Scene #`, `Panel Ref`, `Duration`, `Camera Keyframes`, `Transition`, `Visual FX Overlay`).
+2. **TTS-Ready Tagged Script** (segmented by speaker ID such as `[NARRATOR]`, `[PROTAGONIST]`, `[ANTAGONIST]` with `[pause ...]` and emotion cues).
+3. **Executable Assembly Script / Draft Config** (ready to run in Python/FFmpeg or MoviePy, or import into CapCut/After Effects to render the final video).
+
+When the user asks to **build/render the MP4 directly** on local chapter images or a webtoon URL, execute the local pipeline below (Sections 0–7) while applying the Stage 1–3 pacing, motion, audio normalization, and VFX rules.
 
 ---
 
@@ -174,13 +224,20 @@ In `storyboard.json`:
 
 ## 4. Camera Motions, Sound Effects & Royalty-Free Mini Music
 
-### Camera Motions (`motion`)
-* `zoom_in` (tension, reveals, dramatic beats)
-* `zoom_out` (establishing shots, relief, wide context)
-* `pan_down` / `pan_up` / `pan_left` / `pan_right` (action sweeps)
-* `shake` (impacts, shockwaves, explosions)
-* `scroll` (tall webtoon continuity strips)
-* `static` (dialogue, calm beats)
+### Camera Motions (`motion`) & Transitions
+* **Director Programmatic Transforms (preferred):**
+  * `slow_push_in` (scale `1.00 -> 1.12` — tension buildup)
+  * `snap_zoom` (scale `1.00 -> 1.25` over 3–5 frames with ease-out — shock reveals, eye close-ups, impacts)
+  * `pull_back_reveal` (scale `1.25 -> 1.00` — reveal scale or danger)
+  * `directional_pan` (X/Y coordinate shift — follow action lines across wide/tall panels)
+* **Local Renderer Shorthands (`build_video.py`):**
+  * `zoom_in` (tension, reveals, dramatic beats)
+  * `zoom_out` (establishing shots, relief, wide context)
+  * `pan_down` / `pan_up` / `pan_left` / `pan_right` (action sweeps)
+  * `shake` (impacts, shockwaves, explosions; `±6px` for 6 frames on impact)
+  * `scroll` (tall webtoon continuity strips)
+  * `static` (only when explicitly requested; otherwise avoid static frames)
+* **Transitions:** Hard cuts on narration beats / SFX transients, whip-pans (`directional_blur`), or `white/black 2-frame flash` for impacts. Avoid slow cross-dissolves unless signaling a flashback.
 
 ### Background Music Policy (No BGM By Default)
 > [!IMPORTANT]

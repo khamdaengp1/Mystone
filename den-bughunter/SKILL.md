@@ -89,6 +89,29 @@ Execute phases non-linearly as signals emerge:
 
 ---
 
+## 🧪 Enterprise UAT & QA Functional Bug-Hunting Mode (Unitel / Web + DB + Google Sheets)
+
+When hunting bugs on an authorized internal/UAT web application with test accounts, spec docs (`TLNV`/`TLGP`/`PYC`), optional DB access, and a Google Sheet tracker:
+
+1. **Multi-Role RBAC & UI-vs-API Parity Matrix:**
+   - Log in with **every** provided test role (e.g., Super Admin, Operator, Report Viewer, Partner Admin/Supervisor/Staff/Viewer) and pull the backend Role–Permission matrix.
+   - Check for **3 high-impact RBAC defect classes:**
+     - **Frontend-only RBAC (API Bypass):** Route redirects to `/forbidden` in UI, but direct `GET` API returns `200 OK` with sensitive JSON.
+     - **UI Write-Control Leakage:** Read-only roles (`*_viewer`, `operator_admin`) still see enabled Edit/Create/SMS/VAS/Connect buttons or can open write modals.
+     - **Dashboard Information Disclosure:** Low-privilege dashboards return full admin alerts (Security Logs, VSA expiry) or other members' activity feeds + clickable links to forbidden pages.
+2. **DB-vs-Web Root-Cause Verification (Read-Only `SELECT`):**
+   - When UAT DB credentials (e.g., MySQL via `pymysql`) are provided, run **read-only `SELECT`** queries to cross-check Web API responses vs DB truth:
+     - Verify tenant/partner data scope filtering (e.g., partner seeing out-of-scope packages/subscribers).
+     - Isolate exact root causes (e.g., `Accept-Language` header returning empty `[]` on mandatory dropdowns, blank `prodPackageCode`, `stock_total` vs `stock_sim` desync, invalid `imsi='1'` accepted with `200 OK`, duplicate `stock_number` rows).
+3. **End-to-End Flow, Validation & Popup/Alert Audit:**
+   - Walk multi-step business flows (Step 1 → Step 4) with real UAT test data (stopping before irreversible commits) to uncover hard blockers, missing spec features, HTTP 4xx/5xx API errors, missing Security Headers (`CSP`, `X-Frame-Options`, `X-Content-Type-Options`, server version disclosure), exposed `DEMO_*` / fake routes, and unlocalized popups/modals/error toasts.
+4. **Live Browser Verification & Google Sheets Reporting:**
+   - Demonstrate findings live step-by-step in the `browser` subagent so the user verifies every bug in real time (zero false positives: drop anything already fixed or working as designed).
+   - Annotate proof screenshots with red bounding boxes, upload to `freeimage.host`, and write cleanly to Google Sheets via `gsheets readonly read` + `gsheets mutate batch <SHEET_ID> -f batch.json` (matching the target sheet's exact columns, language, and optional `Step to Recheck` column).
+   - **Lao Language Code Standard:** Always write **`LA`** (never `LO`) when referring to the Lao language.
+
+---
+
 ## Skill Routing Table (On-Demand Activation)
 
 Load the relevant `SKILL.md` from `C:\Users\DELL\.gemini\config\skills\<name>\SKILL.md` only when needed:

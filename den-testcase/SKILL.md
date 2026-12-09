@@ -6,7 +6,7 @@ description: >
   nghiệp vụ), TLGP_PYC.docx (Solution Design Document / Tài liệu giải pháp), and
   optional PYC PDFs. Produces a styled, multi-sheet Excel (.xlsx) workbook in the
   standard Unitel QA schema (grouped page-by-page by URL path with live COUNTIF
-  Pass/Fail/PE formulas), covering UI/Validation, multi-language i18n (LO/EN/VI),
+  Pass/Fail/PE formulas), covering UI/Validation, multi-language i18n (LA/EN/VI),
   RBAC across all roles, and API Gateway/Error handling — plus optional live UAT
   probing and direct Google Sheets export.
 ---
@@ -15,7 +15,7 @@ description: >
 
 End-to-end workflow for reading `TLNV*.docx` (ເອກະສານອະທິບາຍທຸລະກິດ), `TLGP*.docx` (ເອກະສານວິທີແກ້ໄຂທາງເຕັກນິກ), and optional `PYC*.pdf` files in a project folder and generating a complete, executable QA Test Case suite following the **Unitel QA Standard (`KỊCH BẢN KIỂM THỬ`)**.
 
-- **Default Output Language:** Lao (`ພາສາລາວ`) + exact English/Vietnamese technical terms, route paths, field IDs, and API endpoints so Lao QA testers can execute directly against the live UI (switch to pure Vietnamese `VI` or English `EN` if requested).
+- **Default Output Language:** Lao (`LA` — `ພາສາລາວ`; always write Lao language code as **`LA`**, never `LO`) + exact English/Vietnamese technical terms, route paths, field IDs, and API endpoints so Lao QA testers can execute directly against the live UI (switch to pure Vietnamese `VI` or English `EN` if requested).
 - **Companion Skills:** Pair with `/den-qa` (automated localization/UI screenshot auditing + Google Sheets bug logging) and `/den-bughunter` (deep API/RBAC/security verification).
 
 ---
@@ -27,7 +27,7 @@ End-to-end workflow for reading `TLNV*.docx` (ເອກະສານອະທິ�
    - **UI & Layout** (elements present, Lao font rendering, no horizontal overflow, no dev/debug badges or internal SRS/BR codes)
    - **Positive Functional Flows** (every button, tab, modal, filter, search, pagination, Export Excel, CRUD action)
    - **Validation & Negative / Edge Cases** (empty required fields, leading/trailing whitespace `trim()`, special characters, invalid email/phone/IP/SIM serial, date `From > To`, duplicate entries)
-   - **Multi-language & Format (i18n `LO` / `EN` / `VI`)** (placeholders, subtitles, pagination buttons, backend error messages, dates `DD/MM/YYYY`, currency `LAK` dot separator)
+   - **Multi-language & Format (i18n `LA` / `EN` / `VI`)** (placeholders, subtitles, pagination buttons, backend error messages, dates `DD/MM/YYYY`, currency `LAK` dot separator)
    - **RBAC & Data Scope Parity** (test every role in the `TLNV` matrix on both UI visibility AND direct URL / backend API `403` enforcement + tenant/partner data isolation)
    - **API Gateway & Error Handling** (from `TLGP`: `200`, `401`, `403`, `404`, `422`, timeout/`UNKNOWN` non-retry rules, CSRF, secret/token masking)
 3. **Zero Empty Boilerplate:** Every test case must contain concrete, copy-pasteable **Steps**, **Test Data**, and verifiable **Expected Results** tied to the project's actual screens and rules.
@@ -55,7 +55,7 @@ def extract_docx_text(path):
 ```
 
 From the extracted text, map out a structured blueprint before generating any test cases:
-1. **Project Metadata:** Request Code (`PYC-xxx`), System (`BCCS3`, `Partner CMS`, etc.), Target Scope (e.g., 50k `4EVER_4G` subscribers), Supported Languages (`LO / EN / VI`), Date/Currency formats.
+1. **Project Metadata:** Request Code (`PYC-xxx`), System (`BCCS3`, `Partner CMS`, etc.), Target Scope (e.g., 50k `4EVER_4G` subscribers), Supported Languages (`LA / EN / VI`), Date/Currency formats.
 2. **Screen Inventory (from `TLNV`):** Every `SCR`, `SYS-SCR`, `MOB-SCR` screen, its URL path, fields (read-only vs editable), filters, buttons, and modals.
 3. **Role & Permission Matrix (from `TLNV`):** Every role and its allowed/forbidden modules & write actions.
 4. **API & Integration Inventory (from `TLGP`):** Gateway routes, auth/VSA mechanisms, validation rules, error/timeout rules (`UNKNOWN`), and sensitive fields requiring masking.
@@ -86,7 +86,7 @@ Organize the test cases into logical Module Sheets plus a live **`0_Tổng_Hợp
 | :-: | :--- | :--- |
 | **A** | `Mã TC` | Unique ID by module (e.g. `LGN-01`, `AIO-01`, `MOB-01`, `RBAC-01`, `API-01`) |
 | **B** | `Màn hình / Path (URL)` | Exact screen name & route path (e.g. `Login (/login)`) |
-| **C** | `Nhóm kiểm thử` | `UI/Layout`, `Functional`, `Validation`, `i18n (LO/EN/VI)`, `RBAC`, `API/Security` |
+| **C** | `Nhóm kiểm thử` | `UI/Layout`, `Functional`, `Validation`, `i18n (LA/EN/VI)`, `RBAC`, `API/Security` |
 | **D** | `Mục đích kiểm thử` | Clear 1-line objective in Lao (+ technical terms) |
 | **E** | `Điều kiện / Role / Data test` | Required login account/role, precondition, and concrete test data |
 | **F** | `Các bước thực hiện` | Numbered step-by-step instructions (`1. ... 2. ... 3. ...`) |
